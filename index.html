@@ -3,870 +3,663 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Night for Rimi ♡</title>
+<title>For Rimi ♡</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Parisienne&display=swap');
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  overflow-x:hidden;
+  color:#fff0fa;
+  font-family:'Cormorant Garamond',serif;
+  background:
+    radial-gradient(ellipse at 50% 15%,#38265d 0%,transparent 48%),
+    radial-gradient(ellipse at 10% 80%,#251b4b 0%,transparent 45%),
+    linear-gradient(160deg,#080b22,#15102f 55%,#090d25);
 }
 
-body {
-    min-height: 100vh;
-    overflow-x: hidden;
-    background: linear-gradient(
-        180deg,
-        #08091e,
-        #171535,
-        #302044,
-        #100f2c
-    );
-    color: #fff0f8;
-    font-family: Georgia, serif;
-    text-align: center;
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+
+.star{
+  position:absolute;
+  width:2px;height:2px;
+  background:white;border-radius:50%;
+  box-shadow:0 0 8px 2px #cbbaff;
+  animation:twinkle 3s infinite ease-in-out;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.2;transform:scale(.7)}
+  50%{opacity:1;transform:scale(1.7)}
 }
 
-/* NIGHT SKY */
-
-#sky {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
+.moon{
+  position:fixed;
+  top:55px;right:11%;
+  width:85px;height:85px;border-radius:50%;
+  background:#fff0d6;
+  box-shadow:0 0 25px #ffe6c4,0 0 75px #d7b9ff;
+  z-index:1;
+  animation:moonGlow 5s infinite alternate;
+}
+.moon:after{
+  content:"";
+  position:absolute;top:-9px;left:22px;
+  width:85px;height:85px;border-radius:50%;
+  background:#171333;
+}
+@keyframes moonGlow{
+  to{box-shadow:0 0 40px #ffe6c4,0 0 110px #d7b9ff}
 }
 
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: white;
-    border-radius: 50%;
-    animation: twinkle 3s infinite ease-in-out;
+.shooting{
+  position:absolute;width:110px;height:2px;
+  background:linear-gradient(90deg,white,transparent);
+  transform:rotate(-35deg);
+  animation:shoot 5s linear infinite;
+  opacity:0;
+}
+@keyframes shoot{
+  0%{transform:translate(0,0) rotate(-35deg);opacity:0}
+  8%{opacity:1}
+  30%{transform:translate(-250px,150px) rotate(-35deg);opacity:0}
+  100%{opacity:0}
 }
 
-@keyframes twinkle {
-    0%, 100% {
-        opacity: .2;
-        transform: scale(.7);
-    }
-
-    50% {
-        opacity: 1;
-        transform: scale(1.7);
-        box-shadow: 0 0 10px white;
-    }
+.petal{
+  position:fixed;top:-30px;
+  width:12px;height:17px;
+  background:linear-gradient(135deg,#ffd5e9,#d88dbf);
+  border-radius:80% 10% 80% 10%;
+  opacity:.7;pointer-events:none;z-index:2;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  0%{transform:translateY(-30px) rotate(0deg) translateX(0)}
+  100%{transform:translateY(110vh) rotate(650deg) translateX(100px)}
 }
 
-/* MOON */
-
-.moon {
-    position: fixed;
-    top: 9%;
-    right: 12%;
-    width: 95px;
-    height: 95px;
-    border-radius: 50%;
-    background: #fff4cf;
-    box-shadow:
-        0 0 25px #fff0c9,
-        0 0 70px #d9c5ff,
-        0 0 120px #bba6ff55;
-    z-index: 1;
-    animation: moonGlow 5s infinite alternate;
+.butterfly{
+  position:fixed;z-index:2;pointer-events:none;
+  font-size:23px;
+  animation:butterfly 12s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 10px #e8a9ff);
+}
+@keyframes butterfly{
+  0%{transform:translate(0,0) rotate(-15deg)}
+  50%{transform:translate(40px,-50px) rotate(15deg)}
+  100%{transform:translate(-20px,30px) rotate(-10deg)}
 }
 
-@keyframes moonGlow {
-    from {
-        box-shadow: 0 0 25px #fff0c9, 0 0 60px #d9c5ff;
-    }
-
-    to {
-        box-shadow: 0 0 40px #fff0c9, 0 0 100px #d9c5ff;
-    }
+.container{
+  position:relative;z-index:3;
+  width:min(850px,92%);
+  margin:auto;
+  padding:100px 0 150px;
+  text-align:center;
 }
 
-/* SHOOTING STARS */
-
-.shooting-star {
-    position: fixed;
-    width: 100px;
-    height: 2px;
-    background: linear-gradient(90deg, white, transparent);
-    transform: rotate(-35deg);
-    animation: shooting 5s linear infinite;
-    opacity: 0;
-    pointer-events: none;
-    z-index: 5;
+.eyebrow{
+  color:#e9c6e8;
+  letter-spacing:5px;
+  text-transform:uppercase;
+  font-size:13px;
+  margin-bottom:20px;
 }
 
-@keyframes shooting {
-    0% {
-        transform: translate(0, 0) rotate(-35deg);
-        opacity: 0;
-    }
-
-    5% {
-        opacity: 1;
-    }
-
-    30% {
-        transform: translate(-500px, 300px) rotate(-35deg);
-        opacity: 0;
-    }
-
-    100% {
-        opacity: 0;
-    }
+h1{
+  font-family:'Parisienne',cursive;
+  font-size:clamp(55px,10vw,100px);
+  font-weight:400;
+  color:#ffe2f1;
+  text-shadow:0 0 15px #f0a9e5,0 0 45px #b88bff;
+  animation:titleGlow 4s infinite alternate;
+}
+@keyframes titleGlow{
+  to{text-shadow:0 0 25px #ffc7e9,0 0 75px #a98aff}
 }
 
-/* FALLING PETALS */
-
-.petal {
-    position: fixed;
-    top: -30px;
-    color: #ffc5e2;
-    pointer-events: none;
-    z-index: 4;
-    animation: fall linear forwards;
-    text-shadow: 0 0 12px #ffb8dd;
+.subtitle{
+  font-size:22px;
+  color:#d7c6e9;
+  margin-top:12px;
+  font-style:italic;
 }
 
-@keyframes fall {
-    0% {
-        transform: translateY(-20px) rotate(0deg);
-        opacity: 0;
-    }
-
-    10% {
-        opacity: .9;
-    }
-
-    100% {
-        transform: translateY(110vh) rotate(650deg);
-        opacity: 0;
-    }
+.divider{
+  margin:35px auto;
+  width:180px;height:1px;
+  background:linear-gradient(90deg,transparent,#f5c7e9,transparent);
+  box-shadow:0 0 12px #e7a9ff;
 }
 
-/* BUTTERFLIES */
-
-.butterfly {
-    position: fixed;
-    font-size: 22px;
-    pointer-events: none;
-    z-index: 4;
-    animation: butterflyFloat 15s ease-in-out infinite;
+.card{
+  position:relative;
+  margin:35px auto;
+  padding:35px 28px;
+  border:1px solid rgba(255,214,244,.25);
+  border-radius:24px;
+  background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(148,104,180,.06));
+  backdrop-filter:blur(12px);
+  box-shadow:0 0 35px rgba(204,142,255,.12),inset 0 0 25px rgba(255,255,255,.035);
 }
 
-@keyframes butterflyFloat {
-    0% {
-        transform: translate(0, 0) rotate(-10deg);
-    }
+.card:before,.card:after{
+  content:"✧";
+  position:absolute;
+  color:#ffe2f1;
+  font-size:25px;
+  text-shadow:0 0 15px #ffb8e8;
+}
+.card:before{top:12px;left:17px}
+.card:after{bottom:12px;right:17px}
 
-    25% {
-        transform: translate(80px, -100px) rotate(15deg);
-    }
+button{
+  border:1px solid rgba(255,220,245,.6);
+  background:linear-gradient(120deg,#76548e,#a66f9e);
+  color:white;
+  padding:13px 28px;
+  border-radius:30px;
+  font-family:inherit;
+  font-size:19px;
+  cursor:pointer;
+  box-shadow:0 0 22px #a76eb866;
+  transition:.3s;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 0 30px #e7a4e8}
 
-    50% {
-        transform: translate(150px, 40px) rotate(-15deg);
-    }
-
-    75% {
-        transform: translate(50px, 120px) rotate(10deg);
-    }
-
-    100% {
-        transform: translate(0, 0) rotate(-10deg);
-    }
+#letter{
+  display:none;
+  text-align:left;
+  line-height:1.9;
+  font-size:21px;
+  color:#f8e9f4;
+  animation:appear 2s ease;
+}
+#letter p{margin:18px 0}
+@keyframes appear{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
 }
 
-/* MAIN CONTENT */
-
-.container {
-    position: relative;
-    z-index: 2;
-    width: min(90%, 750px);
-    margin: auto;
-    padding: 100px 0 180px;
+.signature{
+  font-family:'Parisienne',cursive;
+  text-align:center;
+  font-size:39px;
+  color:#ffd9f1;
+  margin-top:30px;
+  text-shadow:0 0 18px #d98bda;
 }
 
-.eyebrow {
-    color: #e8c5ff;
-    letter-spacing: 5px;
-    font-size: 12px;
-    margin-bottom: 25px;
+.music-card{
+  margin:45px auto 0;
+  padding:25px;
+  border:1px solid #e9b9e74d;
+  border-radius:22px;
+  background:rgba(18,13,43,.75);
+  box-shadow:0 0 30px #a67cbd20;
 }
 
-h1 {
-    font-size: clamp(45px, 10vw, 78px);
-    color: #ffe3f3;
-    text-shadow:
-        0 0 12px #ff9ed6,
-        0 0 35px #c49bff,
-        0 0 70px #b69aff;
-    animation: titleGlow 4s infinite alternate;
+.music-heading{
+  font-family:'Parisienne',cursive;
+  font-size:32px;
+  color:#ffd9f0;
+}
+#songName{font-size:19px;color:#e7d6ef;margin:12px 0}
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.controls button{font-size:16px;padding:10px 20px}
+
+#progress{
+  width:100%;margin:20px 0;
+  accent-color:#e6a9df;
+  cursor:pointer;
 }
 
-@keyframes titleGlow {
-    from {
-        text-shadow: 0 0 15px #ff9ed6;
-    }
+#time{font-size:14px;color:#c9b9db}
 
-    to {
-        text-shadow: 0 0 35px #ff9ed6, 0 0 80px #b69aff;
-    }
+.lyric-box{
+  min-height:180px;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;
+  margin-top:30px;
+  padding:25px 15px;
+  border:1px solid rgba(255,204,241,.23);
+  border-radius:20px;
+  background:radial-gradient(ellipse,rgba(178,119,195,.17),rgba(15,13,43,.15));
+  box-shadow:inset 0 0 30px #b98cda12,0 0 25px #d38bff15;
 }
 
-.subtitle {
-    margin-top: 20px;
-    font-size: 17px;
-    color: #dfc9ee;
-    font-style: italic;
+.lyric-label{
+  font-size:12px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  color:#cdb6e7;
+  margin-bottom:15px;
 }
 
-/* ENVELOPE */
+#lyric{
+  font-size:clamp(23px,5vw,33px);
+  font-style:italic;
+  color:#ffe3f4;
+  text-shadow:0 0 15px #d99be9;
+  transition:opacity 1s,transform 1s;
+  line-height:1.5;
+}
+#lyric.fade{opacity:0;transform:translateY(12px)}
 
-.envelope {
-    margin: 65px auto 30px;
-    width: 150px;
-    height: 105px;
-    position: relative;
-    background: linear-gradient(135deg, #f8c8e2, #c9a7ef);
-    border-radius: 5px;
-    cursor: pointer;
-    box-shadow: 0 0 30px #edb8ff66;
-    transition: .6s;
+#poem{
+  margin-top:16px;
+  font-size:19px;
+  line-height:1.6;
+  color:#d9c8ed;
+  font-style:italic;
+  transition:opacity 1s;
+}
+#poem.fade{opacity:0}
+
+.final{
+  display:none;
+  padding:45px 20px;
+  animation:appear 3s ease;
+}
+.final h2{
+  font-family:'Parisienne',cursive;
+  font-size:clamp(40px,8vw,65px);
+  color:#ffe0f2;
+  text-shadow:0 0 25px #e9a6ed;
+}
+.final p{
+  font-size:23px;
+  line-height:1.7;
+  color:#e7d5ed;
+  margin:25px 0;
 }
 
-.envelope:hover {
-    transform: translateY(-10px) scale(1.05);
+.heart{
+  font-size:50px;
+  animation:heartbeat 1.5s infinite;
+  filter:drop-shadow(0 0 18px #ff9fdc);
+}
+@keyframes heartbeat{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.2)}
 }
 
-.envelope:before {
-    content: "♡";
-    position: absolute;
-    font-size: 38px;
-    color: #8d4c88;
-    left: 56px;
-    top: 30px;
+footer{
+  margin-top:55px;
+  color:#b8a5d0;
+  font-size:15px;
+  letter-spacing:2px;
 }
 
-.envelope-label {
-    color: #ffe5f5;
-    font-size: 13px;
-    margin-top: 18px;
-    letter-spacing: 2px;
+@media(max-width:600px){
+  .container{padding-top:120px}
+  .moon{width:60px;height:60px;top:25px;right:8%}
+  .moon:after{width:60px;height:60px}
+  .card{padding:28px 20px}
+  #letter{font-size:19px}
 }
-
-/* LETTER */
-
-#letter {
-    display: none;
-    margin: 50px auto;
-    padding: 35px 25px;
-    border: 1px solid #e8bde766;
-    border-radius: 25px;
-    background: rgba(255, 255, 255, .055);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 0 35px #d5aaff22;
-    animation: reveal .9s ease;
-}
-
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.chapter {
-    margin: 45px auto;
-    line-height: 2;
-    font-size: 17px;
-    color: #f4e6f4;
-}
-
-.chapter h2 {
-    color: #ffc6e8;
-    font-size: 25px;
-    margin-bottom: 20px;
-    text-shadow: 0 0 15px #ff9ed6;
-}
-
-.chapter p {
-    margin-bottom: 17px;
-}
-
-.divider {
-    color: #eeb9e7;
-    font-size: 23px;
-    margin: 30px;
-}
-
-/* FLOATING POETRY */
-
-#poetry {
-    position: fixed;
-    bottom: 105px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(88%, 430px);
-    min-height: 65px;
-    padding: 17px;
-    border-radius: 22px;
-    border: 1px solid #ffc9ed55;
-    background: rgba(35, 23, 58, .48);
-    backdrop-filter: blur(9px);
-    color: #ffe1f3;
-    box-shadow: 0 0 30px #dca9ff35;
-    z-index: 8;
-    pointer-events: none;
-}
-
-#poetryText {
-    display: block;
-    font-size: 14px;
-    line-height: 1.7;
-    font-style: italic;
-    animation: poetryFloat 7s ease-in-out;
-    text-shadow: 0 0 12px #ffa9db;
-}
-
-@keyframes poetryFloat {
-    0% {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-
-    20% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    75% {
-        opacity: 1;
-        transform: translateY(-7px);
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateY(-15px);
-    }
-}
-
-/* MUSIC PLAYER */
-
-#musicPlayer {
-    position: fixed;
-    bottom: 15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(92%, 400px);
-    padding: 13px;
-    background: rgba(24, 17, 47, .9);
-    backdrop-filter: blur(12px);
-    border: 1px solid #e5b8f766;
-    border-radius: 18px;
-    box-shadow: 0 0 25px #c89cff44;
-    z-index: 10;
-}
-
-#songName {
-    font-size: 12px;
-    color: #f8d8ed;
-    margin-bottom: 8px;
-}
-
-#musicButton {
-    border: none;
-    padding: 10px 24px;
-    border-radius: 30px;
-    background: linear-gradient(120deg, #e8a9d3, #bca5f1);
-    color: #251331;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-/* FINAL DEDICATION */
-
-#ending {
-    display: none;
-    margin-top: 70px;
-    padding: 45px 15px;
-    animation: reveal 2s ease;
-}
-
-#ending h2 {
-    font-size: 52px;
-    color: #ffc6e8;
-    text-shadow: 0 0 30px #ff8bd0;
-    margin-top: 20px;
-}
-
-#ending p {
-    line-height: 2;
-    font-style: italic;
-    color: #f1d9f1;
-}
-
-@media(max-width: 600px) {
-    .moon {
-        width: 65px;
-        height: 65px;
-        right: 8%;
-    }
-
-    .chapter {
-        font-size: 15px;
-    }
-
-    #letter {
-        padding: 25px 17px;
-    }
-}
-
 </style>
 </head>
 
 <body>
 
 <div id="sky"></div>
-
 <div class="moon"></div>
 
-<div class="shooting-star" style="top:15%;left:90%;"></div>
-<div class="shooting-star" style="top:45%;left:75%;animation-delay:3s;"></div>
-<div class="shooting-star" style="top:65%;left:95%;animation-delay:7s;"></div>
+<div class="butterfly" style="top:30%;left:5%">🦋</div>
+<div class="butterfly" style="top:60%;right:5%;animation-delay:2s">🦋</div>
+<div class="butterfly" style="top:85%;left:12%;animation-delay:4s">🦋</div>
 
-<div class="butterfly" style="top:25%;left:8%;">🦋</div>
-<div class="butterfly" style="top:65%;right:8%;animation-delay:3s;">🦋</div>
+<main class="container">
 
-<div class="container">
+  <div class="eyebrow">A little something beneath the stars</div>
 
-    <div class="eyebrow">A LITTLE WORLD AFTER DARK</div>
+  <h1>For Rimi ♡</h1>
 
-    <h1>For Rimi ♡</h1>
+  <div class="subtitle">Some feelings deserve their own little universe.</div>
 
-    <p class="subtitle">
-        Somewhere between the moonlight and a thousand stars...
+  <div class="divider"></div>
+
+  <section class="card">
+    <div style="font-size:40px;margin-bottom:15px">💌</div>
+    <p style="font-size:23px;color:#f7dff1;margin-bottom:25px">
+      A letter written somewhere between the moonlight and a thousand thoughts.
     </p>
 
-    <div class="envelope" onclick="openLetter()"></div>
-
-    <div class="envelope-label">
-        OPEN YOUR LITTLE SURPRISE ✧
-    </div>
+    <button id="openButton" onclick="openLetter()">Open your little letter ✧</button>
 
     <div id="letter">
+      <p>Dear Rimi,</p>
 
-        <div class="chapter">
-            <h2>01 — A Quiet Beginning</h2>
+      <p>
+        If the night could keep a collection of beautiful little moments,
+        I think it would save the quiet ones — the unexpected smiles,
+        the little conversations, and the memories that somehow stay.
+      </p>
 
-            <p>
-                There are some people who make ordinary moments
-                feel a little less ordinary. Not because they
-                try to, but because something about their presence
-                makes the world feel softer.
-            </p>
+      <p>
+        There are so many things in this world that come and go.
+        But some people leave behind a feeling that is difficult to put
+        into ordinary words.
+      </p>
 
-            <p>
-                And perhaps that is what makes certain people
-                memorable. They become a beautiful thought that
-                visits quietly, even on the busiest days.
-            </p>
-        </div>
+      <p>
+        So I made this tiny universe. A sky full of stars, a little music,
+        a few words, and a little piece of my imagination.
+      </p>
 
-        <div class="divider">✧ ── ♡ ── ✧</div>
+      <p>
+        I hope it brings a smile to your face. No expectations,
+        no pressure — just something made with care.
+      </p>
 
-        <div class="chapter">
-            <h2>02 — If The Night Could Speak</h2>
+      <p>
+        And if you ever look at the night sky, I hope it reminds you
+        that somewhere, someone wished you a beautiful night.
+      </p>
 
-            <p>
-                If the night could speak, I wonder what it would say.
-                Perhaps it would tell stories about distant stars,
-                unfinished dreams and all the little things
-                people never quite find the words to express.
-            </p>
+      <div class="signature">With warmth, ♡</div>
+    </div>
+  </section>
 
-            <p>
-                Maybe it would remind us that beauty does not
-                always need an explanation. Sometimes it is enough
-                to simply exist, like the moon above a sleeping city.
-            </p>
-        </div>
+  <section class="music-card">
+    <div class="music-heading">A soundtrack beneath the stars</div>
+    <div id="songName">Six little melodies ♡</div>
 
-        <div class="divider">✧ ── ♡ ── ✧</div>
+    <audio id="audio" preload="metadata"></audio>
 
-        <div class="chapter">
-            <h2>03 — A Thousand Little Things</h2>
-
-            <p>
-                I hope life gives you mornings worth waking up for,
-                evenings that bring you peace, and people who
-                appreciate the little things that make you who you are.
-            </p>
-
-            <p>
-                I hope your dreams find their way to you, even
-                when the road seems long. And I hope you never
-                forget how much loveliness there is in being yourself.
-            </p>
-        </div>
-
-        <div class="divider">✧ ── ♡ ── ✧</div>
-
-        <div class="chapter">
-            <h2>04 — A Letter Made Of Starlight</h2>
-
-            <p>
-                Perhaps this is simply a small collection of words,
-                wrapped in music and moonlight, made to bring
-                a little smile to your face.
-            </p>
-
-            <p>
-                There is no grand expectation hidden between
-                these lines. Just a gentle wish that life treats
-                you kindly and gives you countless reasons to smile.
-            </p>
-
-            <p>
-                And if tonight feels a little magical,
-                I hope you enjoy every second of it.
-            </p>
-        </div>
-
-        <div class="divider">✧ ── ♡ ── ✧</div>
-
-        <div class="chapter">
-            <h2>05 — Until The Stars Fade</h2>
-
-            <p>
-                The stars will eventually disappear into the morning,
-                the music will reach its final note, and this little
-                midnight world will return to silence.
-            </p>
-
-            <p>
-                But beautiful moments deserve to be remembered.
-                So here is one, carefully wrapped in a little
-                corner of the universe.
-            </p>
-        </div>
-
-        <div id="ending">
-            <p>
-                And somewhere in this endless universe,
-                there will always be a little corner of the night
-                that reminds me of you.
-            </p>
-
-            <h2>Rimi ♡</h2>
-
-            <p style="margin-top:20px;">
-                Written beneath a thousand imaginary stars.
-            </p>
-        </div>
-
+    <div class="controls">
+      <button onclick="previousSong()">↶ Previous</button>
+      <button id="playButton" onclick="toggleMusic()">▶ Play music</button>
+      <button onclick="nextSong()">Next ↷</button>
     </div>
 
-</div>
+    <input id="progress" type="range" min="0" max="100" value="0">
 
+    <div id="time">0:00 / 0:00</div>
 
-<!-- FLOATING POETRY -->
-
-<div id="poetry">
-    <span id="poetryText">
-        Some nights are made of moonlight and memories. ♡
-    </span>
-</div>
-
-
-<!-- MUSIC PLAYER -->
-
-<div id="musicPlayer">
-
-    <div id="songName">
-        A little music for the night ♡
+    <div class="lyric-box">
+      <div class="lyric-label">✧ Words beneath the melody ✧</div>
+      <div id="lyric">Let the music tell its story...</div>
+      <div id="poem">Somewhere between a melody and a memory, a little magic lives.</div>
     </div>
+  </section>
 
-    <button id="musicButton">
-        ♫ Play music
-    </button>
+  <section class="final" id="final">
+    <div class="heart">♡</div>
+    <h2>A little universe of its own</h2>
+    <p>
+      Of all the countless stars in this endless universe,<br>
+      somehow, my eyes found yours.
+    </p>
+    <div class="signature">For Rimi ♡</div>
+    <div style="font-size:27px;margin-top:25px">☾ ✧ 🌸 ✧ ☽</div>
+  </section>
 
-</div>
+  <footer>MADE UNDER A THOUSAND STARS ✧</footer>
 
-
-<audio id="audioPlayer" preload="auto"></audio>
-
+</main>
 
 <script>
+// CREATE THE NIGHT SKY
+const sky=document.getElementById("sky");
 
-/* CREATE STARS */
-
-const sky = document.getElementById("sky");
-
-for (let i = 0; i < 150; i++) {
-
-    const star = document.createElement("div");
-
-    star.className = "star";
-
-    star.style.left = Math.random() * 100 + "%";
-    star.style.top = Math.random() * 100 + "%";
-
-    star.style.animationDelay =
-        Math.random() * 4 + "s";
-
-    star.style.animationDuration =
-        (2 + Math.random() * 4) + "s";
-
-    sky.appendChild(star);
+for(let i=0;i<130;i++){
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"%";
+  star.style.top=Math.random()*100+"%";
+  star.style.animationDelay=Math.random()*5+"s";
+  star.style.animationDuration=(2+Math.random()*4)+"s";
+  sky.appendChild(star);
 }
 
-
-/* FALLING PETALS */
-
-function createPetal() {
-
-    const petal = document.createElement("div");
-
-    petal.className = "petal";
-
-    petal.textContent =
-        ["✿", "❀", "✧", "♡"][Math.floor(Math.random() * 4)];
-
-    petal.style.left = Math.random() * 100 + "vw";
-
-    petal.style.fontSize =
-        (10 + Math.random() * 15) + "px";
-
-    petal.style.animationDuration =
-        (8 + Math.random() * 8) + "s";
-
-    document.body.appendChild(petal);
-
-    setTimeout(() => petal.remove(), 17000);
+for(let i=0;i<5;i++){
+  const shooting=document.createElement("div");
+  shooting.className="shooting";
+  shooting.style.top=(Math.random()*65)+"%";
+  shooting.style.left=(65+Math.random()*35)+"%";
+  shooting.style.animationDelay=(i*3)+"s";
+  sky.appendChild(shooting);
 }
 
-setInterval(createPetal, 550);
-
-
-/* OPEN LETTER */
-
-function openLetter() {
-
-    const letter = document.getElementById("letter");
-
-    letter.style.display = "block";
-
-    document.getElementById("ending").style.display = "block";
-
-    letter.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-    });
-
+// FALLING PETALS
+function createPetal(){
+  const petal=document.createElement("div");
+  petal.className="petal";
+  petal.style.left=Math.random()*100+"vw";
+  petal.style.animationDuration=(7+Math.random()*8)+"s";
+  petal.style.animationDelay=Math.random()*3+"s";
+  petal.style.opacity=.35+Math.random()*.55;
+  document.body.appendChild(petal);
+  setTimeout(()=>petal.remove(),17000);
 }
+setInterval(createPetal,450);
 
-
-/* FLOATING POETRY */
-
-const poems = [
-
-    "Some nights are made of moonlight and memories. ♡",
-
-    "The universe has a beautiful way of making ordinary moments special.",
-
-    "If stars could write letters, perhaps they would write about dreams.",
-
-    "Somewhere in the silence, a thousand beautiful thoughts bloom.",
-
-    "May your days be gentle and your nights full of wonder.",
-
-    "Even the moon looks a little brighter when the world is quiet.",
-
-    "There are beautiful stories hidden in the smallest moments.",
-
-    "A little starlight, a little music, and a thought worth keeping.",
-
-    "May every beautiful dream find its way home.",
-
-    "The night is quieter when the heart has something to remember."
+// SONGS
+const songs=[
+  {
+    name:"Jab Tak — Armaan Malik",
+    file:"music1.mp3",
+    captions:[
+      [0,"Haan mere paas tum raho, jaane ki baat na karo"],
+      [22,"Some moments deserve to last a little longer."],
+      [48,"If time could pause, perhaps it would pause here."],
+      [78,"A melody can sometimes say what words cannot."]
+    ]
+  },
+  {
+    name:"Meri Nazar Ka Safar",
+    file:"music2.mp3",
+    captions:[
+      [0,"Meri nazar ka safar, tujhe hi aake ruke"],
+      [20,"Kehne ko baaki hai kya, kehna tha jo keh chuke"],
+      [48,"Some journeys find their destination in a person."],
+      [75,"And some feelings speak without saying a word."]
+    ]
+  },
+  {
+    name:"Hotat Dujone — Elita",
+    file:"music3.mp3",
+    captions:[
+      [0,"Tumi robe amar mone amar e prarthonay"],
+      [23,"Etuku mone rekho bhalobashi shobshomoy"],
+      [50,"Kichu onubhuti thake, ja shomoy-o muche dite pare na."],
+      [80,"A little memory can become a beautiful forever."]
+    ]
+  },
+  {
+    name:"Saiyaara",
+    file:"music4.mp3",
+    captions:[
+      [0,"Saiyaara mein saiyaara, saiyaara tu saiyaara"],
+      [22,"Sitaaron ke jahaan mein, milenge ab yaara"],
+      [50,"Among a million stars, some lights feel familiar."],
+      [80,"Perhaps the universe has its own beautiful poetry."]
+    ]
+  },
+  {
+    name:"Janam Janam — Arijit Singh",
+    file:"music5.mp3",
+    captions:[
+      [0,"Some stories feel as though they belong to the stars."],
+      [20,"If the universe wrote poems, perhaps this would be one."],
+      [45,"A thousand lifetimes, a thousand little memories."],
+      [75,"Some melodies feel like they have always existed."]
+    ]
+  },
+  {
+    name:"Darkhaast — Arijit Singh",
+    file:"music6.mp3",
+    captions:[
+      [0,"A quiet wish floating somewhere beneath the moon."],
+      [20,"May every beautiful heart find a little peace."],
+      [45,"The night is softer when a melody fills the silence."],
+      [75,"And some wishes are beautiful simply because they exist."]
+    ]
+  }
 ];
 
-let poemIndex = 0;
+let currentSong=0;
+let playing=false;
 
-function changePoem() {
+const audio=document.getElementById("audio");
+const songName=document.getElementById("songName");
+const lyric=document.getElementById("lyric");
+const poem=document.getElementById("poem");
+const playButton=document.getElementById("playButton");
+const progress=document.getElementById("progress");
+const timeDisplay=document.getElementById("time");
 
-    const text = document.getElementById("poetryText");
-
-    text.style.animation = "none";
-
-    void text.offsetWidth;
-
-    text.textContent = poems[poemIndex];
-
-    text.style.animation = "poetryFloat 7s ease-in-out";
-
-    poemIndex = (poemIndex + 1) % poems.length;
+function formatTime(seconds){
+  if(!Number.isFinite(seconds))return "0:00";
+  const mins=Math.floor(seconds/60);
+  const secs=Math.floor(seconds%60);
+  return mins+":"+String(secs).padStart(2,"0");
 }
 
-setInterval(changePoem, 7000);
+function changeCaption(text){
+  lyric.classList.add("fade");
+  poem.classList.add("fade");
 
-
-/* SIX SONG PLAYLIST */
-
-const songs = [
-
-    {
-        title: "Jab Tak — Arjun Malik",
-        file: "music1.mp3"
-    },
-
-    {
-        title: "Meri Nazar Ka Safar",
-        file: "music2.mp3"
-    },
-
-    {
-        title: "Hotat Dujone — Elita",
-        file: "music3.mp3"
-    },
-
-    {
-        title: "Saiyaara",
-        file: "music4.mp3"
-    },
-
-    {
-        title: "Your Fifth Song",
-        file: "music5.mp3"
-    },
-
-    {
-        title: "Your Sixth Song",
-        file: "music6.mp3"
-    }
-
-];
-
-const audio = document.getElementById("audioPlayer");
-
-const musicButton = document.getElementById("musicButton");
-
-const songName = document.getElementById("songName");
-
-let currentSong = -1;
-
-
-/* LOAD SONG */
-
-function playNextSong() {
-
-    let attempts = 0;
-
-    while (attempts < songs.length) {
-
-        currentSong =
-            (currentSong + 1) % songs.length;
-
-        const song = songs[currentSong];
-
-        attempts++;
-
-        // Empty slots are skipped.
-
-        if (!song.file) continue;
-
-        audio.src = song.file;
-
-        audio.load();
-
-        songName.textContent =
-            "♫ " + song.title;
-
-        audio.play()
-            .then(() => {
-                musicButton.textContent = "Ⅱ Pause music";
-            })
-            .catch(error => {
-                songName.textContent =
-                    "Couldn't play " + song.title +
-                    " — check the MP3 file.";
-                musicButton.textContent = "♫ Play music";
-                console.error(error);
-            });
-
-        return;
-    }
-
-    songName.textContent = "No music files added yet ♡";
+  setTimeout(()=>{
+    lyric.textContent=text;
+    poem.textContent="✧ A little thought carried by this melody. ✧";
+    lyric.classList.remove("fade");
+    poem.classList.remove("fade");
+  },650);
 }
 
+function loadSong(index,autoplay=false){
+  currentSong=(index+songs.length)%songs.length;
+  const song=songs[currentSong];
 
-/* AUTOMATIC NEXT SONG */
+  audio.src=song.file;
+  audio.load();
 
-audio.addEventListener("ended", () => {
+  songName.textContent="♫ "+song.name;
+  progress.value=0;
+  changeCaption(song.captions[0][1]);
 
-    playNextSong();
+  if(autoplay){
+    playAudio();
+  }else{
+    playing=false;
+    playButton.textContent="▶ Play music";
+  }
+}
 
+async function playAudio(){
+  try{
+    await audio.play();
+    playing=true;
+    playButton.textContent="Ⅱ Pause music";
+  }catch(error){
+    playing=false;
+    playButton.textContent="▶ Play music";
+    changeCaption("Tap Play music to begin your little soundtrack ♡");
+  }
+}
+
+function toggleMusic(){
+  if(playing){
+    audio.pause();
+    playing=false;
+    playButton.textContent="▶ Play music";
+  }else{
+    playAudio();
+  }
+}
+
+function nextSong(){
+  loadSong(currentSong+1,true);
+}
+
+function previousSong(){
+  loadSong(currentSong-1,true);
+}
+
+// SYNCHRONIZED CAPTIONS
+let lastCaption=-1;
+
+audio.addEventListener("timeupdate",()=>{
+  if(!audio.duration)return;
+
+  progress.value=(audio.currentTime/audio.duration)*100;
+
+  timeDisplay.textContent=
+    formatTime(audio.currentTime)+" / "+formatTime(audio.duration);
+
+  const captions=songs[currentSong].captions;
+  let active=0;
+
+  for(let i=0;i<captions.length;i++){
+    if(audio.currentTime>=captions[i][0])active=i;
+  }
+
+  if(active!==lastCaption){
+    lastCaption=active;
+    changeCaption(captions[active][1]);
+  }
 });
 
-
-/* PLAY / PAUSE */
-
-musicButton.addEventListener("click", () => {
-
-    if (!audio.src || audio.ended) {
-
-        playNextSong();
-
-        return;
-    }
-
-    if (audio.paused) {
-
-        audio.play()
-            .then(() => {
-                musicButton.textContent = "Ⅱ Pause music";
-            })
-            .catch(error => {
-                console.error(error);
-            });
-
-    } else {
-
-        audio.pause();
-
-        musicButton.textContent = "♫ Play music";
-    }
-
+audio.addEventListener("loadedmetadata",()=>{
+  timeDisplay.textContent="0:00 / "+formatTime(audio.duration);
 });
 
-
-/* UPDATE BUTTON */
-
-audio.addEventListener("play", () => {
-
-    musicButton.textContent = "Ⅱ Pause music";
-
+progress.addEventListener("input",()=>{
+  if(audio.duration){
+    audio.currentTime=(progress.value/100)*audio.duration;
+  }
 });
 
-audio.addEventListener("pause", () => {
-
-    musicButton.textContent = "♫ Play music";
-
+audio.addEventListener("play",()=>{
+  playing=true;
+  playButton.textContent="Ⅱ Pause music";
 });
+
+audio.addEventListener("pause",()=>{
+  playing=false;
+  playButton.textContent="▶ Play music";
+});
+
+// MOVE TO THE NEXT SONG AUTOMATICALLY
+audio.addEventListener("ended",()=>{
+  if(currentSong<songs.length-1){
+    loadSong(currentSong+1,true);
+  }else{
+    playing=false;
+    playButton.textContent="▶ Play music";
+    audio.removeAttribute("src");
+    audio.load();
+    showFinale();
+  }
+});
+
+// OPEN THE LETTER
+function openLetter(){
+  document.getElementById("letter").style.display="block";
+  document.getElementById("openButton").style.display="none";
+}
+
+// FINAL SEQUENCE
+function showFinale(){
+  const finale=document.getElementById("final");
+  finale.style.display="block";
+
+  for(let i=0;i<35;i++){
+    setTimeout(createPetal,i*100);
+  }
+
+  finale.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+// START WITH FIRST SONG READY
+loadSong(0,false);
 
 </script>
-
 </body>
 </html>
