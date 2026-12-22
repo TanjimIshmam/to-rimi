@@ -227,14 +227,17 @@ button:hover {
 <body>
 
 <audio id="backgroundMusic" loop preload="auto">
-    <source src="music.mp3" type="audio/mpeg">
+    <source src="./music.mp3" type="audio/mpeg">
 </audio>
 
-<button id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Play music"
-        style="display:block; position:fixed; right:18px; bottom:18px; z-index:10;
-        padding:12px 18px; font-size:13px;">
-    ♫ Play music
-</button>
+<div id="musicControl" style="position:fixed; right:18px; bottom:18px; z-index:9999; text-align:center;">
+    <button id="musicToggle" type="button" aria-label="Play music"
+            style="display:block; padding:12px 18px; font-size:13px;">
+        ♫ Play music
+    </button>
+    <div id="musicStatus" role="status" aria-live="polite"
+         style="margin-top:6px; color:#ffe0ef; font:12px Arial,sans-serif;"></div>
+</div>
 
 <div class="stars" id="stars"></div>
 
@@ -677,19 +680,6 @@ function openLetter() {
 
     document.getElementById("openButton").style.display = "none";
 
-    // Start the song after the visitor clicks the surprise button.
-    const music = document.getElementById("backgroundMusic");
-    const musicToggle = document.getElementById("musicToggle");
-
-    music.play().then(() => {
-        musicToggle.textContent = "♫ Pause music";
-        musicToggle.setAttribute("aria-label", "Pause music");
-    }).catch(() => {
-        // The visible Play music button lets the visitor try manually.
-        musicToggle.textContent = "♫ Play music";
-        musicToggle.setAttribute("aria-label", "Play music");
-    });
-
     for (let i = 0; i < 40; i++) {
         setTimeout(createHeart, i * 100);
     }
@@ -702,24 +692,41 @@ function openLetter() {
     }, 200);
 }
 
-// Pause or resume the background music.
-function toggleMusic() {
-    const music = document.getElementById("backgroundMusic");
-    const musicToggle = document.getElementById("musicToggle");
+// Music control: playback starts from a direct click on the Play button.
+const music = document.getElementById("backgroundMusic");
+const musicToggle = document.getElementById("musicToggle");
+const musicStatus = document.getElementById("musicStatus");
 
-    if (music.paused) {
-        music.play().then(() => {
-            musicToggle.textContent = "♫ Pause music";
-            musicToggle.setAttribute("aria-label", "Pause music");
-        }).catch(() => {
-            musicToggle.textContent = "♫ Play music";
-        });
-    } else {
+music.addEventListener("playing", () => {
+    musicToggle.textContent = "♫ Pause music";
+    musicToggle.setAttribute("aria-label", "Pause music");
+    musicStatus.textContent = "Now playing ♡";
+});
+
+music.addEventListener("pause", () => {
+    musicToggle.textContent = "♫ Play music";
+    musicToggle.setAttribute("aria-label", "Play music");
+});
+
+music.addEventListener("error", () => {
+    musicStatus.textContent = "The music file could not be loaded. Check music.mp3.";
+});
+
+musicToggle.addEventListener("click", async () => {
+    musicStatus.textContent = "";
+
+    if (!music.paused) {
         music.pause();
-        musicToggle.textContent = "♫ Play music";
-        musicToggle.setAttribute("aria-label", "Play music");
+        return;
     }
-}
+
+    try {
+        await music.play();
+    } catch (error) {
+        musicStatus.textContent = "Playback failed. Try refreshing and pressing Play again.";
+        console.error("Audio playback error:", error);
+    }
+});
 
 </script>
 
