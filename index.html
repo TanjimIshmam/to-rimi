@@ -380,12 +380,151 @@ footer .final {
     scroll-behavior: auto !important;
   }
 }
+
+/* WELCOME SCREEN */
+#entrance {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(112, 20, 61, .55), transparent 55%),
+    linear-gradient(145deg, #080207, #260817 55%, #090307);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.1s ease, visibility 1.1s ease;
+}
+#entrance.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.entrance-content {
+  width: min(650px, 100%);
+  animation: entranceRise 1.5s ease both;
+}
+@keyframes entranceRise {
+  from { opacity: 0; transform: translateY(22px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.entrance-star {
+  color: #ffc2d9;
+  font-size: 30px;
+  letter-spacing: 12px;
+  margin-bottom: 28px;
+  text-shadow: 0 0 18px #ff78aa, 0 0 38px rgba(255, 120, 170, .55);
+  animation: titleGlow 4s ease-in-out infinite;
+}
+.entrance-kicker {
+  color: #f4c7a1;
+  letter-spacing: 4px;
+  font: 11px/1.8 Georgia, serif;
+  margin: 0 0 18px;
+}
+.entrance-content h2 {
+  color: #ffd8e8;
+  font: normal clamp(52px, 11vw, 92px)/1.1 Georgia, serif;
+  margin: 0;
+  text-shadow: 0 0 12px #e94f83, 0 0 38px rgba(233, 79, 131, .65);
+  animation: titleGlow 4s ease-in-out infinite;
+}
+.entrance-message {
+  color: #e8b8ca;
+  font: 17px/2 Georgia, serif;
+  margin: 25px auto 30px;
+}
+#enterButton {
+  padding: 15px 27px;
+  color: #fff0f6;
+  border: 1px solid rgba(255, 175, 205, .65);
+  background: linear-gradient(120deg, rgba(190, 47, 98, .38), rgba(100, 20, 58, .5));
+  box-shadow: 0 0 24px rgba(255, 95, 150, .22), inset 0 0 18px rgba(255, 160, 195, .07);
+  font-size: 16px;
+  letter-spacing: .5px;
+}
+#enterButton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 30px rgba(255, 95, 150, .42);
+}
+.entrance-footer {
+  margin-top: 30px;
+  color: #bd829a;
+  font: 11px/1.8 Georgia, serif;
+  letter-spacing: 2px;
+}
+
+/* ALWAYS-AVAILABLE MINI PLAYER AFTER ENTERING */
+#floatingMusic {
+  position: fixed;
+  z-index: 5000;
+  right: 16px;
+  bottom: 16px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 32px);
+  padding: 9px 11px 9px 15px;
+  border: 1px solid rgba(255, 160, 195, .35);
+  border-radius: 30px;
+  background: rgba(31, 7, 19, .92);
+  box-shadow: 0 5px 24px rgba(0, 0, 0, .4), 0 0 18px rgba(233, 79, 131, .15);
+  backdrop-filter: blur(12px);
+}
+#miniSong {
+  max-width: min(42vw, 190px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #ffd4e3;
+  font: 13px Georgia, serif;
+}
+#floatingMusic button {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+@media (max-width: 600px) {
+  .entrance-message { font-size: 15px; }
+  .entrance-kicker { letter-spacing: 2.5px; }
+  #floatingMusic { right: 10px; bottom: 10px; }
+}
+
 </style>
 </head>
 
 <body>
 
 <div id="sky"></div>
+
+<div id="entrance" aria-label="Welcome screen">
+  <div class="entrance-content">
+    <div class="entrance-star">✧ ♡ ✧</div>
+    <p class="entrance-kicker">A LITTLE UNIVERSE, JUST FOR YOU</p>
+    <h2>For Rimi</h2>
+    <p class="entrance-message">
+      A quiet little world of words, music, moonlight and stars.<br>
+      Take your time wandering through it.
+    </p>
+    <button id="enterButton" type="button">♡ Enter Your Universe ♡</button>
+    <div class="entrance-footer">A journey through words, music and stars</div>
+  </div>
+</div>
+
+<div id="floatingMusic" aria-label="Music controls">
+  <span id="miniSong">♫ Jab Tak</span>
+  <button id="miniPlay" type="button" aria-label="Play or pause music">▶</button>
+  <button id="miniNext" type="button" aria-label="Play next song">⏭</button>
+</div>
+
 
 <header>
   <div class="eyebrow">A little universe, written in the quiet</div>
@@ -1132,6 +1271,8 @@ function loadTrack(index, autoplay = false) {
 
   title.textContent = track.title;
   artist.textContent = track.artist;
+  const miniSongLabel = document.getElementById("miniSong");
+  if (miniSongLabel) miniSongLabel.textContent = "♫ " + track.title;
   caption.textContent = track.captions[0][1];
 
   progress.value = 0;
@@ -1239,6 +1380,51 @@ audio.addEventListener("error", () => {
 
 renderPlaylist();
 loadTrack(0, false);
+
+/* ENTER SCREEN: the visitor's tap also starts the first song. */
+const entrance = document.getElementById("entrance");
+const enterButton = document.getElementById("enterButton");
+const floatingMusic = document.getElementById("floatingMusic");
+const miniPlay = document.getElementById("miniPlay");
+const miniNext = document.getElementById("miniNext");
+const miniSong = document.getElementById("miniSong");
+
+enterButton.addEventListener("click", async () => {
+  entrance.classList.add("hidden");
+  floatingMusic.style.display = "flex";
+  try {
+    await audio.play();
+  } catch (error) {
+    caption.textContent = "The music couldn't start. Tap the play button below to try again.";
+  }
+});
+
+miniPlay.addEventListener("click", async () => {
+  if (audio.paused) {
+    try {
+      await audio.play();
+    } catch (error) {
+      caption.textContent = "The music couldn't start. Please try again.";
+    }
+  } else {
+    audio.pause();
+  }
+});
+
+miniNext.addEventListener("click", () => {
+  loadTrack(currentTrack + 1, true);
+});
+
+/* Keep both sets of controls and the floating song title in sync. */
+audio.addEventListener("play", () => {
+  miniPlay.textContent = "Ⅱ";
+  miniSong.textContent = "♫ " + tracks[currentTrack].title;
+});
+
+audio.addEventListener("pause", () => {
+  miniPlay.textContent = "▶";
+});
+
 </script>
 
 </body>
