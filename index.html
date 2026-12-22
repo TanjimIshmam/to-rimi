@@ -3,9 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Rimi ❤️</title>
+<title>A Little Night for Rimi ♡</title>
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
@@ -14,15 +15,25 @@
 
 body {
     min-height: 100vh;
-    background: radial-gradient(ellipse at top, #50113f, #19051e 65%, #08020e);
-    color: #fff;
-    font-family: Georgia, 'Times New Roman', serif;
     overflow-x: hidden;
+    background: linear-gradient(
+        180deg,
+        #08091e,
+        #171535,
+        #302044,
+        #100f2c
+    );
+    color: #fff0f8;
+    font-family: Georgia, serif;
+    text-align: center;
 }
 
-.stars {
+/* NIGHT SKY */
+
+#sky {
     position: fixed;
     inset: 0;
+    overflow: hidden;
     pointer-events: none;
     z-index: 0;
 }
@@ -31,194 +42,394 @@ body {
     position: absolute;
     width: 2px;
     height: 2px;
-    border-radius: 50%;
     background: white;
-    box-shadow: 0 0 8px white;
-    animation: twinkle 2s infinite alternate;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
 }
 
 @keyframes twinkle {
-    from { opacity: .2; transform: scale(.7); }
-    to { opacity: 1; transform: scale(1.5); }
+    0%, 100% {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.7);
+        box-shadow: 0 0 10px white;
+    }
 }
+
+/* MOON */
+
+.moon {
+    position: fixed;
+    top: 9%;
+    right: 12%;
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    background: #fff4cf;
+    box-shadow:
+        0 0 25px #fff0c9,
+        0 0 70px #d9c5ff,
+        0 0 120px #bba6ff55;
+    z-index: 1;
+    animation: moonGlow 5s infinite alternate;
+}
+
+@keyframes moonGlow {
+    from {
+        box-shadow: 0 0 25px #fff0c9, 0 0 60px #d9c5ff;
+    }
+
+    to {
+        box-shadow: 0 0 40px #fff0c9, 0 0 100px #d9c5ff;
+    }
+}
+
+/* SHOOTING STARS */
+
+.shooting-star {
+    position: fixed;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    transform: rotate(-35deg);
+    animation: shooting 5s linear infinite;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+@keyframes shooting {
+    0% {
+        transform: translate(0, 0) rotate(-35deg);
+        opacity: 0;
+    }
+
+    5% {
+        opacity: 1;
+    }
+
+    30% {
+        transform: translate(-500px, 300px) rotate(-35deg);
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* FALLING PETALS */
+
+.petal {
+    position: fixed;
+    top: -30px;
+    color: #ffc5e2;
+    pointer-events: none;
+    z-index: 4;
+    animation: fall linear forwards;
+    text-shadow: 0 0 12px #ffb8dd;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .9;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(650deg);
+        opacity: 0;
+    }
+}
+
+/* BUTTERFLIES */
+
+.butterfly {
+    position: fixed;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 4;
+    animation: butterflyFloat 15s ease-in-out infinite;
+}
+
+@keyframes butterflyFloat {
+    0% {
+        transform: translate(0, 0) rotate(-10deg);
+    }
+
+    25% {
+        transform: translate(80px, -100px) rotate(15deg);
+    }
+
+    50% {
+        transform: translate(150px, 40px) rotate(-15deg);
+    }
+
+    75% {
+        transform: translate(50px, 120px) rotate(10deg);
+    }
+
+    100% {
+        transform: translate(0, 0) rotate(-10deg);
+    }
+}
+
+/* MAIN CONTENT */
 
 .container {
     position: relative;
     z-index: 2;
-    max-width: 750px;
+    width: min(90%, 750px);
     margin: auto;
-    padding: 65px 22px;
-    text-align: center;
+    padding: 100px 0 180px;
 }
 
 .eyebrow {
-    color: #f7a9cc;
+    color: #e8c5ff;
     letter-spacing: 5px;
-    text-transform: uppercase;
-    font: 11px Arial, sans-serif;
+    font-size: 12px;
     margin-bottom: 25px;
 }
 
 h1 {
-    font-size: clamp(42px, 10vw, 75px);
-    color: #ffb7d6;
-    text-shadow: 0 0 15px #ff4d9d, 0 0 45px #ff1684;
-    animation: glow 2s infinite alternate;
+    font-size: clamp(45px, 10vw, 78px);
+    color: #ffe3f3;
+    text-shadow:
+        0 0 12px #ff9ed6,
+        0 0 35px #c49bff,
+        0 0 70px #b69aff;
+    animation: titleGlow 4s infinite alternate;
 }
 
-@keyframes glow {
+@keyframes titleGlow {
+    from {
+        text-shadow: 0 0 15px #ff9ed6;
+    }
+
     to {
-        text-shadow: 0 0 25px #ff4d9d, 0 0 65px #ff1684;
+        text-shadow: 0 0 35px #ff9ed6, 0 0 80px #b69aff;
     }
 }
 
-.intro {
-    margin: 25px auto 35px;
-    color: #f4d4e6;
+.subtitle {
+    margin-top: 20px;
     font-size: 17px;
-    line-height: 2;
-    max-width: 550px;
-}
-
-button {
-    padding: 16px 32px;
-    border: 1px solid #ffb2d3;
-    border-radius: 50px;
-    background: linear-gradient(135deg, #ff4f9a, #a52bba);
-    color: white;
-    font-size: 15px;
-    cursor: pointer;
-    box-shadow: 0 0 25px #ff4f9a70;
-    transition: .3s;
-}
-
-button:hover {
-    transform: scale(1.08);
-    box-shadow: 0 0 40px #ff4f9a;
-}
-
-#letter {
-    display: none;
-    margin-top: 55px;
-    animation: reveal 2s ease;
-}
-
-@keyframes reveal {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.chapter {
-    margin: 35px 0;
-    padding: 30px 24px;
-    border: 1px solid #ff8fc44d;
-    border-radius: 20px;
-    background: linear-gradient(145deg, #ffffff12, #ff4d9a09);
-    box-shadow: 0 0 30px #ff4d9a12;
-    color: #f9ddea;
-    font-size: 17px;
-    line-height: 2.1;
-}
-
-.chapter h2 {
-    color: #ffb6d5;
-    font-size: 25px;
-    margin-bottom: 20px;
-    text-shadow: 0 0 15px #ff4d9d;
-}
-
-
-.bangla {
-    font-family: "Noto Serif Bengali", "Nirmala UI", "Vrinda", serif;
-    font-size: 18px;
-    line-height: 2.15;
-    letter-spacing: 0;
-}
-
-.bangla h2 {
-    font-family: "Noto Serif Bengali", "Nirmala UI", "Vrinda", serif;
-}
-
-.divider {
-    color: #ff8fc4;
-    font-size: 25px;
-    letter-spacing: 12px;
-    margin: 35px 0;
-}
-
-.languages {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-.language {
-    background: #ffffff0d;
-    border: 1px solid #ffffff20;
-    border-radius: 12px;
-    padding: 15px;
-    color: #ffe0ef;
-    line-height: 1.8;
-    font-size: 16px;
-}
-
-.final {
-    font-size: clamp(25px, 6vw, 38px);
-    color: #ffb6d5;
-    text-shadow: 0 0 20px #ff4d9d;
-    line-height: 1.6;
-}
-
-.signature {
-    margin-top: 25px;
-    color: #f5a8cc;
+    color: #dfc9ee;
     font-style: italic;
 }
 
-.heart {
-    position: fixed;
-    bottom: -40px;
-    pointer-events: none;
-    z-index: 1;
-    animation: floatUp linear forwards;
+/* ENVELOPE */
+
+.envelope {
+    margin: 65px auto 30px;
+    width: 150px;
+    height: 105px;
+    position: relative;
+    background: linear-gradient(135deg, #f8c8e2, #c9a7ef);
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 0 30px #edb8ff66;
+    transition: .6s;
 }
 
-@keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+.envelope:hover {
+    transform: translateY(-10px) scale(1.05);
 }
 
-.shooting {
-    position: fixed;
-    width: 110px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #fff, transparent);
-    box-shadow: 0 0 12px white;
-    transform: rotate(-35deg);
-    animation: shoot 1.5s linear forwards;
-    z-index: 1;
-    pointer-events: none;
+.envelope:before {
+    content: "♡";
+    position: absolute;
+    font-size: 38px;
+    color: #8d4c88;
+    left: 56px;
+    top: 30px;
 }
 
-@keyframes shoot {
-    from {
-        transform: translate(0, 0) rotate(-35deg);
-        opacity: 1;
-    }
-    to {
-        transform: translate(-400px, 350px) rotate(-35deg);
-        opacity: 0;
-    }
-}
-
-.footer {
-    color: #bd91aa;
-    font: 12px Arial, sans-serif;
-    margin-top: 45px;
+.envelope-label {
+    color: #ffe5f5;
+    font-size: 13px;
+    margin-top: 18px;
     letter-spacing: 2px;
+}
+
+/* LETTER */
+
+#letter {
+    display: none;
+    margin: 50px auto;
+    padding: 35px 25px;
+    border: 1px solid #e8bde766;
+    border-radius: 25px;
+    background: rgba(255, 255, 255, .055);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px #d5aaff22;
+    animation: reveal .9s ease;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chapter {
+    margin: 45px auto;
+    line-height: 2;
+    font-size: 17px;
+    color: #f4e6f4;
+}
+
+.chapter h2 {
+    color: #ffc6e8;
+    font-size: 25px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #ff9ed6;
+}
+
+.chapter p {
+    margin-bottom: 17px;
+}
+
+.divider {
+    color: #eeb9e7;
+    font-size: 23px;
+    margin: 30px;
+}
+
+/* FLOATING POETRY */
+
+#poetry {
+    position: fixed;
+    bottom: 105px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(88%, 430px);
+    min-height: 65px;
+    padding: 17px;
+    border-radius: 22px;
+    border: 1px solid #ffc9ed55;
+    background: rgba(35, 23, 58, .48);
+    backdrop-filter: blur(9px);
+    color: #ffe1f3;
+    box-shadow: 0 0 30px #dca9ff35;
+    z-index: 8;
+    pointer-events: none;
+}
+
+#poetryText {
+    display: block;
+    font-size: 14px;
+    line-height: 1.7;
+    font-style: italic;
+    animation: poetryFloat 7s ease-in-out;
+    text-shadow: 0 0 12px #ffa9db;
+}
+
+@keyframes poetryFloat {
+    0% {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    75% {
+        opacity: 1;
+        transform: translateY(-7px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+}
+
+/* MUSIC PLAYER */
+
+#musicPlayer {
+    position: fixed;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 400px);
+    padding: 13px;
+    background: rgba(24, 17, 47, .9);
+    backdrop-filter: blur(12px);
+    border: 1px solid #e5b8f766;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #c89cff44;
+    z-index: 10;
+}
+
+#songName {
+    font-size: 12px;
+    color: #f8d8ed;
+    margin-bottom: 8px;
+}
+
+#musicButton {
+    border: none;
+    padding: 10px 24px;
+    border-radius: 30px;
+    background: linear-gradient(120deg, #e8a9d3, #bca5f1);
+    color: #251331;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FINAL DEDICATION */
+
+#ending {
+    display: none;
+    margin-top: 70px;
+    padding: 45px 15px;
+    animation: reveal 2s ease;
+}
+
+#ending h2 {
+    font-size: 52px;
+    color: #ffc6e8;
+    text-shadow: 0 0 30px #ff8bd0;
+    margin-top: 20px;
+}
+
+#ending p {
+    line-height: 2;
+    font-style: italic;
+    color: #f1d9f1;
+}
+
+@media(max-width: 600px) {
+    .moon {
+        width: 65px;
+        height: 65px;
+        right: 8%;
+    }
+
+    .chapter {
+        font-size: 15px;
+    }
+
+    #letter {
+        padding: 25px 17px;
+    }
 }
 
 </style>
@@ -226,497 +437,433 @@ button:hover {
 
 <body>
 
-<audio id="backgroundMusic" loop preload="auto">
-    <source src="./music.mp3" type="audio/mpeg">
-</audio>
+<div id="sky"></div>
 
-<div id="musicControl" style="position:fixed; right:18px; bottom:18px; z-index:9999; text-align:center;">
-    <button id="musicToggle" type="button" aria-label="Play music"
-            style="display:block; padding:12px 18px; font-size:13px;">
-        ♫ Play music
-    </button>
-    <div id="musicStatus" role="status" aria-live="polite"
-         style="margin-top:6px; color:#ffe0ef; font:12px Arial,sans-serif;"></div>
-</div>
+<div class="moon"></div>
 
-<div class="stars" id="stars"></div>
+<div class="shooting-star" style="top:15%;left:90%;"></div>
+<div class="shooting-star" style="top:45%;left:75%;animation-delay:3s;"></div>
+<div class="shooting-star" style="top:65%;left:95%;animation-delay:7s;"></div>
+
+<div class="butterfly" style="top:25%;left:8%;">🦋</div>
+<div class="butterfly" style="top:65%;right:8%;animation-delay:3s;">🦋</div>
 
 <div class="container">
 
-    <div class="eyebrow">A little universe, made only for you</div>
+    <div class="eyebrow">A LITTLE WORLD AFTER DARK</div>
 
-    <h1>Rimi ❤️</h1>
+    <h1>For Rimi ♡</h1>
 
-    <p class="intro">
-        Some names feel like poetry before a single word is written.
-        Some people make an ordinary day feel a little more magical.
-        And some feelings are simply too lovely to stay hidden in the heart.
-        <br><br>
-        This little universe is my way of putting those feelings into words.
+    <p class="subtitle">
+        Somewhere between the moonlight and a thousand stars...
     </p>
 
-    <button id="openButton" onclick="openLetter()">
-        Open Your Surprise 💌
-    </button>
+    <div class="envelope" onclick="openLetter()"></div>
+
+    <div class="envelope-label">
+        OPEN YOUR LITTLE SURPRISE ✧
+    </div>
 
     <div id="letter">
 
         <div class="chapter">
-            <h2>Before the Stars Speak 🌙</h2>
+            <h2>01 — A Quiet Beginning</h2>
 
-            To Rimi, the girl behind these words,
+            <p>
+                There are some people who make ordinary moments
+                feel a little less ordinary. Not because they
+                try to, but because something about their presence
+                makes the world feel softer.
+            </p>
 
-            <br><br>
-
-            I don't know how to explain it, but some people have a way
-            of making the world feel softer. A simple thought of them
-            can turn a quiet moment into something worth remembering.
-
-            <br><br>
-
-            And somehow, you became one of those thoughts for me.
-
-            <br><br>
-
-            So I made this tiny place beneath a sky full of stars.
-            Every little glow, every floating heart, and every line
-            was put here with you in mind.
-
-            <br><br>
-
-            Take your time reading it.
-            I hope these words make you smile, even if only for a moment.
+            <p>
+                And perhaps that is what makes certain people
+                memorable. They become a beautiful thought that
+                visits quietly, even on the busiest days.
+            </p>
         </div>
 
-        <div class="divider">✧ ♡ ✧</div>
+        <div class="divider">✧ ── ♡ ── ✧</div>
 
         <div class="chapter">
-            <h2>If the Stars Knew Your Name ✨</h2>
+            <h2>02 — If The Night Could Speak</h2>
 
-            If the stars knew your name, I think the night would shine
-            a little differently.
+            <p>
+                If the night could speak, I wonder what it would say.
+                Perhaps it would tell stories about distant stars,
+                unfinished dreams and all the little things
+                people never quite find the words to express.
+            </p>
 
-            <br><br>
-
-            I'd ask the moon to keep a little extra light for you,
-            and ask the sky to save its prettiest colours
-            for the evenings when you need a reason to smile.
-
-            <br><br>
-
-            If I could, I'd gather every beautiful sunset,
-            every gentle melody, and every lovely little moment
-            and place them in your hands.
-
-            <br><br>
-
-            Not because any of them could compare to you,
-            but because beautiful things deserve to find each other.
-
-            <br><br>
-
-            And whenever I look at the night sky,
-            I think of how lucky the world is to have you in it.
+            <p>
+                Maybe it would remind us that beauty does not
+                always need an explanation. Sometimes it is enough
+                to simply exist, like the moon above a sleeping city.
+            </p>
         </div>
 
-        <div class="divider">✧ ♡ ✧</div>
+        <div class="divider">✧ ── ♡ ── ✧</div>
 
         <div class="chapter">
-            <h2>You Feel Like a Love Poem 🌷</h2>
+            <h2>03 — A Thousand Little Things</h2>
 
-            If you were a poem, I'd read you slowly,
-            never skipping a line.
+            <p>
+                I hope life gives you mornings worth waking up for,
+                evenings that bring you peace, and people who
+                appreciate the little things that make you who you are.
+            </p>
 
-            <br><br>
-
-            If you were a song, I'd keep it close,
-            letting it play on the happiest and quietest days.
-
-            <br><br>
-
-            If you were a star, you'd be the one
-            my eyes would find without even trying.
-
-            <br><br>
-
-            And if a moment could be kept forever,
-            I'd choose one of those little moments
-            that somehow become special just because you're there.
-
-            <br><br>
-
-            Maybe that's what makes you so lovely:
-            you don't have to try to make a moment beautiful.
-            Sometimes, simply being yourself is enough.
+            <p>
+                I hope your dreams find their way to you, even
+                when the road seems long. And I hope you never
+                forget how much loveliness there is in being yourself.
+            </p>
         </div>
 
-        <div class="divider">✧ ♡ ✧</div>
+        <div class="divider">✧ ── ♡ ── ✧</div>
 
         <div class="chapter">
-            <h2>The Little Things I Adore 💗</h2>
+            <h2>04 — A Letter Made Of Starlight</h2>
 
-            It's often the smallest things that stay in the heart.
+            <p>
+                Perhaps this is simply a small collection of words,
+                wrapped in music and moonlight, made to bring
+                a little smile to your face.
+            </p>
 
-            <br><br>
+            <p>
+                There is no grand expectation hidden between
+                these lines. Just a gentle wish that life treats
+                you kindly and gives you countless reasons to smile.
+            </p>
 
-            A smile that makes a day brighter.
-            A laugh that you wish could last a little longer.
-            A name that looks beautiful even when it's written
-            in the simplest sentence.
-
-            <br><br>
-
-            I wish I could show you how lovely the little things
-            about you can seem to someone who cares.
-
-            <br><br>
-
-            If affection were flowers, I'd send you a garden.
-            If kind wishes were stars, I'd fill the whole sky.
-            And if every happy thought could become a letter,
-            you'd have a library full of them.
-
-            <br><br>
-
-            You deserve kindness on ordinary days,
-            not just on the days when something special happens.
+            <p>
+                And if tonight feels a little magical,
+                I hope you enjoy every second of it.
+            </p>
         </div>
 
-        <div class="divider">✧ ♡ ✧</div>
+        <div class="divider">✧ ── ♡ ── ✧</div>
 
         <div class="chapter">
-            <h2>Fourteen Languages, One Feeling 🌍</h2>
+            <h2>05 — Until The Stars Fade</h2>
 
-            I could borrow words from a hundred countries,
-            learn a thousand ways to describe affection,
-            and search through every poem ever written.
+            <p>
+                The stars will eventually disappear into the morning,
+                the music will reach its final note, and this little
+                midnight world will return to silence.
+            </p>
 
-            <br><br>
-
-            But somehow, I'd still come back to these simple words:
-
-            <br><br>
-
-            <strong>Rimi, you are very special to me. ❤️</strong>
-
-            <br><br>
-
-            And if the world has so many languages,
-            perhaps it's because a feeling this beautiful
-            deserves to be said in more than one way.
-
-            <div class="languages">
-
-                <div class="language">
-                    🇬🇧 English<br>
-                    You are so special to me, Rimi.
-                </div>
-
-                <div class="language">
-                    🇧🇩 বাংলা<br>
-                    রিমি, তুমি আমার কাছে অনেক বিশেষ একজন।
-                </div>
-
-                <div class="language">
-                    🇮🇳 हिन्दी<br>
-                    रिमी, तुम मेरे लिए बहुत खास हो।
-                </div>
-
-                <div class="language">
-                    🇵🇰 اردو<br>
-                    ریمی، تم میرے لیے بہت خاص ہو۔
-                </div>
-
-                <div class="language">
-                    🇸🇦 العربية<br>
-                    يا ريمي، أنتِ مميزة جدًا بالنسبة لي.
-                </div>
-
-                <div class="language">
-                    🇫🇷 Français<br>
-                    Rimi, tu es très spéciale pour moi.
-                </div>
-
-                <div class="language">
-                    🇪🇸 Español<br>
-                    Rimi, eres muy especial para mí.
-                </div>
-
-                <div class="language">
-                    🇮🇹 Italiano<br>
-                    Rimi, sei molto speciale per me.
-                </div>
-
-                <div class="language">
-                    🇩🇪 Deutsch<br>
-                    Rimi, du bist etwas ganz Besonderes für mich.
-                </div>
-
-                <div class="language">
-                    🇯🇵 日本語<br>
-                    リミ、あなたは私にとってとても特別な人です。
-                </div>
-
-                <div class="language">
-                    🇰🇷 한국어<br>
-                    리미, 너는 나에게 정말 특별한 사람이야.
-                </div>
-
-                <div class="language">
-                    🇨🇳 中文<br>
-                    Rimi，你对我来说非常特别。
-                </div>
-
-                <div class="language">
-                    🇹🇷 Türkçe<br>
-                    Rimi, benim için çok özelsin.
-                </div>
-
-                <div class="language">
-                    🇵🇹 Português<br>
-                    Rimi, és muito especial para mim.
-                </div>
-
-            </div>
+            <p>
+                But beautiful moments deserve to be remembered.
+                So here is one, carefully wrapped in a little
+                corner of the universe.
+            </p>
         </div>
 
-        <div class="divider">✧ ♡ ✧</div>
+        <div id="ending">
+            <p>
+                And somewhere in this endless universe,
+                there will always be a little corner of the night
+                that reminds me of you.
+            </p>
 
-        <div class="chapter">
-            <h2>All the Beautiful Things I Wish for You 🌌</h2>
+            <h2>Rimi ♡</h2>
 
-            I hope life gives you more reasons to smile
-            than reasons to worry.
-
-            <br><br>
-
-            I hope your dreams find their way to you,
-            your hard days become easier,
-            and your happiest moments stay with you for a long time.
-
-            <br><br>
-
-            I hope you meet people who see your worth,
-            hear your thoughts, respect your heart,
-            and remind you how wonderful you are.
-
-            <br><br>
-
-            And when the world feels a little too loud,
-            I hope you find a quiet corner,
-            a favourite song, and a sky full of stars.
-
-            <br><br>
-
-            If you ever look up at the night sky,
-            remember that somewhere beneath that same sky,
-            someone took the time to make this little universe
-            just to bring a smile to your face.
-
-            <br><br>
-
-            No grand promise. No expectation.
-            Just a heartfelt wish that life treats you beautifully.
-        </div>
-
-        <div class="divider">✧ ♡ ✧</div>
-
-        <div class="chapter bangla" lang="bn">
-            <h2>শুধু তোমার জন্য, রিমি 🌙</h2>
-
-            কিছু মানুষ থাকে, যাদের কথা ভাবলেই মনটা ভালো হয়ে যায়।
-            তাদের হাসি, তাদের কথা, ছোট ছোট কিছু মুহূর্ত—
-            সবকিছুই কেমন যেন মনে থেকে যায়।
-
-            <br><br>
-
-            রিমি, তোমাকে নিয়ে লিখতে গেলে মনে হয়,
-            সাধারণ কিছু শব্দ দিয়ে সব অনুভূতি বোঝানো যায় না।
-            তবুও চেষ্টা করলাম, কারণ তুমি আমার কাছে বিশেষ।
-
-            <br><br>
-
-            তুমি যেন এক সুন্দর বিকেল,
-            জানালায় এসে পড়া নরম রোদ,
-            কিংবা প্রিয় কোনো গানের মিষ্টি সুর।
-            তোমার কথা মনে পড়লে
-            সাধারণ দিনটাও একটু সুন্দর লাগে।
-
-            <br><br>
-
-            ইচ্ছে করে, তোমার প্রতিটি সকাল ভালো কাটুক,
-            তোমার মুখে হাসি থাকুক,
-            আর তোমার ছোট-বড় সব স্বপ্ন একদিন সত্যি হোক।
-
-            <br><br>
-
-            মন খারাপের দিনগুলো যেন তাড়াতাড়ি কেটে যায়।
-            তুমি যেন সবসময় এমন মানুষ পাও,
-            যারা তোমাকে সম্মান করবে,
-            তোমার কথা বুঝবে, আর তোমার পাশে থাকবে।
-
-            <br><br>
-
-            জানো, আকাশে অনেক তারা আছে,
-            কিন্তু কিছু আলো আলাদা করে চোখে পড়ে।
-            তোমার মাঝেও তেমন এক সুন্দর ব্যাপার আছে,
-            যা তোমাকে সবার থেকে আলাদা করে তোলে।
-
-            <br><br>
-
-            এই ছোট্ট লেখাটা তোমার জন্য।
-            হয়তো খুব বড় কিছু নয়,
-            কিন্তু এর প্রতিটি কথায় আছে
-            তোমার জন্য অনেক মায়া, ভালো লাগা আর শুভকামনা।
-
-            <div class="signature">
-                অনেক ভালোবাসা ও শুভকামনায়, ❤️
-            </div>
-        </div>
-
-        <div class="divider">✧ ♡ ✧</div>
-
-        <div class="chapter">
-
-            <div class="final">
-                To you, Rimi,<br>
-                with all the warmth in these words. ❤️
-            </div>
-
-            <br>
-
-            May your days be bright,
-            your heart be at peace,
-            and your life be filled with beautiful surprises.
-
-            <br><br>
-
-            If these words made you smile,
-            then this little universe has done
-            exactly what I hoped it would.
-
-            <br><br>
-
-            Keep shining, Rimi.
-            The world is lovelier with you in it.
-
-            <div class="signature">
-                Written with a little stardust, and a lot of affection. ❤️
-            </div>
-
-        </div>
-
-        <div class="footer">
-            WRITTEN WITH THE LANGUAGE AFFECTION · MADE JUST FOR RIMI
+            <p style="margin-top:20px;">
+                Written beneath a thousand imaginary stars.
+            </p>
         </div>
 
     </div>
 
 </div>
 
+
+<!-- FLOATING POETRY -->
+
+<div id="poetry">
+    <span id="poetryText">
+        Some nights are made of moonlight and memories. ♡
+    </span>
+</div>
+
+
+<!-- MUSIC PLAYER -->
+
+<div id="musicPlayer">
+
+    <div id="songName">
+        A little music for the night ♡
+    </div>
+
+    <button id="musicButton">
+        ♫ Play music
+    </button>
+
+</div>
+
+
+<audio id="audioPlayer" preload="auto"></audio>
+
+
 <script>
 
-// Create background stars
-const starContainer = document.getElementById("stars");
+/* CREATE STARS */
 
-for (let i = 0; i < 100; i++) {
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 150; i++) {
+
     const star = document.createElement("div");
 
     star.className = "star";
-    star.style.left = Math.random() * 100 + "vw";
-    star.style.top = Math.random() * 100 + "vh";
-    star.style.animationDelay = Math.random() * 3 + "s";
 
-    starContainer.appendChild(star);
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+    star.style.animationDuration =
+        (2 + Math.random() * 4) + "s";
+
+    sky.appendChild(star);
 }
 
-// Floating hearts
-function createHeart() {
-    const heart = document.createElement("div");
 
-    heart.className = "heart";
+/* FALLING PETALS */
 
-    const hearts = ["❤️", "💗", "💕", "💖", "✨"];
-    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+function createPetal() {
 
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (15 + Math.random() * 25) + "px";
-    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+    const petal = document.createElement("div");
 
-    document.body.appendChild(heart);
+    petal.className = "petal";
 
-    setTimeout(() => heart.remove(), 10000);
+    petal.textContent =
+        ["✿", "❀", "✧", "♡"][Math.floor(Math.random() * 4)];
+
+    petal.style.left = Math.random() * 100 + "vw";
+
+    petal.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    petal.style.animationDuration =
+        (8 + Math.random() * 8) + "s";
+
+    document.body.appendChild(petal);
+
+    setTimeout(() => petal.remove(), 17000);
 }
 
-setInterval(createHeart, 900);
+setInterval(createPetal, 550);
 
-// Shooting stars
-function createShootingStar() {
-    const star = document.createElement("div");
 
-    star.className = "shooting";
-    star.style.left = (30 + Math.random() * 70) + "vw";
-    star.style.top = (Math.random() * 50) + "vh";
+/* OPEN LETTER */
 
-    document.body.appendChild(star);
-
-    setTimeout(() => star.remove(), 1600);
-}
-
-setInterval(createShootingStar, 3500);
-
-// Open the surprise
 function openLetter() {
-    document.getElementById("letter").style.display = "block";
 
-    document.getElementById("openButton").style.display = "none";
+    const letter = document.getElementById("letter");
 
-    for (let i = 0; i < 40; i++) {
-        setTimeout(createHeart, i * 100);
+    letter.style.display = "block";
+
+    document.getElementById("ending").style.display = "block";
+
+    letter.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+
+}
+
+
+/* FLOATING POETRY */
+
+const poems = [
+
+    "Some nights are made of moonlight and memories. ♡",
+
+    "The universe has a beautiful way of making ordinary moments special.",
+
+    "If stars could write letters, perhaps they would write about dreams.",
+
+    "Somewhere in the silence, a thousand beautiful thoughts bloom.",
+
+    "May your days be gentle and your nights full of wonder.",
+
+    "Even the moon looks a little brighter when the world is quiet.",
+
+    "There are beautiful stories hidden in the smallest moments.",
+
+    "A little starlight, a little music, and a thought worth keeping.",
+
+    "May every beautiful dream find its way home.",
+
+    "The night is quieter when the heart has something to remember."
+];
+
+let poemIndex = 0;
+
+function changePoem() {
+
+    const text = document.getElementById("poetryText");
+
+    text.style.animation = "none";
+
+    void text.offsetWidth;
+
+    text.textContent = poems[poemIndex];
+
+    text.style.animation = "poetryFloat 7s ease-in-out";
+
+    poemIndex = (poemIndex + 1) % poems.length;
+}
+
+setInterval(changePoem, 7000);
+
+
+/* SIX SONG PLAYLIST */
+
+const songs = [
+
+    {
+        title: "Jab Tak — Arjun Malik",
+        file: "music1.mp3"
+    },
+
+    {
+        title: "Meri Nazar Ka Safar",
+        file: "music2.mp3"
+    },
+
+    {
+        title: "Hotat Dujone — Elita",
+        file: "music3.mp3"
+    },
+
+    {
+        title: "Saiyaara",
+        file: "music4.mp3"
+    },
+
+    {
+        title: "Your Fifth Song",
+        file: "music5.mp3"
+    },
+
+    {
+        title: "Your Sixth Song",
+        file: "music6.mp3"
     }
 
-    setTimeout(() => {
-        document.getElementById("letter").scrollIntoView({
-            behavior: "smooth",
-            block: "start"
-        });
-    }, 200);
-}
+];
 
-// Music control: playback starts from a direct click on the Play button.
-const music = document.getElementById("backgroundMusic");
-const musicToggle = document.getElementById("musicToggle");
-const musicStatus = document.getElementById("musicStatus");
+const audio = document.getElementById("audioPlayer");
 
-music.addEventListener("playing", () => {
-    musicToggle.textContent = "♫ Pause music";
-    musicToggle.setAttribute("aria-label", "Pause music");
-    musicStatus.textContent = "Now playing ♡";
-});
+const musicButton = document.getElementById("musicButton");
 
-music.addEventListener("pause", () => {
-    musicToggle.textContent = "♫ Play music";
-    musicToggle.setAttribute("aria-label", "Play music");
-});
+const songName = document.getElementById("songName");
 
-music.addEventListener("error", () => {
-    musicStatus.textContent = "The music file could not be loaded. Check music.mp3.";
-});
+let currentSong = -1;
 
-musicToggle.addEventListener("click", async () => {
-    musicStatus.textContent = "";
 
-    if (!music.paused) {
-        music.pause();
+/* LOAD SONG */
+
+function playNextSong() {
+
+    let attempts = 0;
+
+    while (attempts < songs.length) {
+
+        currentSong =
+            (currentSong + 1) % songs.length;
+
+        const song = songs[currentSong];
+
+        attempts++;
+
+        // Empty slots are skipped.
+
+        if (!song.file) continue;
+
+        audio.src = song.file;
+
+        audio.load();
+
+        songName.textContent =
+            "♫ " + song.title;
+
+        audio.play()
+            .then(() => {
+                musicButton.textContent = "Ⅱ Pause music";
+            })
+            .catch(error => {
+                songName.textContent =
+                    "Couldn't play " + song.title +
+                    " — check the MP3 file.";
+                musicButton.textContent = "♫ Play music";
+                console.error(error);
+            });
+
         return;
     }
 
-    try {
-        await music.play();
-    } catch (error) {
-        musicStatus.textContent = "Playback failed. Try refreshing and pressing Play again.";
-        console.error("Audio playback error:", error);
+    songName.textContent = "No music files added yet ♡";
+}
+
+
+/* AUTOMATIC NEXT SONG */
+
+audio.addEventListener("ended", () => {
+
+    playNextSong();
+
+});
+
+
+/* PLAY / PAUSE */
+
+musicButton.addEventListener("click", () => {
+
+    if (!audio.src || audio.ended) {
+
+        playNextSong();
+
+        return;
     }
+
+    if (audio.paused) {
+
+        audio.play()
+            .then(() => {
+                musicButton.textContent = "Ⅱ Pause music";
+            })
+            .catch(error => {
+                console.error(error);
+            });
+
+    } else {
+
+        audio.pause();
+
+        musicButton.textContent = "♫ Play music";
+    }
+
+});
+
+
+/* UPDATE BUTTON */
+
+audio.addEventListener("play", () => {
+
+    musicButton.textContent = "Ⅱ Pause music";
+
+});
+
+audio.addEventListener("pause", () => {
+
+    musicButton.textContent = "♫ Play music";
+
 });
 
 </script>
